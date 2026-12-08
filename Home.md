@@ -14,5 +14,5 @@ Welcome to the ISO2-2026-Grupo3B2.02-Testing-P2 wiki!
 ## Trazabilidad de pasos
 
 - **Paso 1:** Completado en la rama `develop` por **Pareja 2** (05/12/2026).
-- **Paso 2:** Diseño de casos de prueba (PDF) — Asignado a **Equipo 3**.
+- **Paso 2:** Completado por **Equipo 3** (Javier, Marcos e Inés): [PDF de casos de prueba](https://github.com/PabloSanchezOr/ISO2-2026-Grupo3B2.02-Testing-P2/blob/develop/docs/ISO2-2026-Grupo3B2.02-Testing-P2.pdf) y [tablas CSV](https://github.com/PabloSanchezOr/ISO2-2026-Grupo3B2.02-Testing-P2/tree/develop/docs/paso2).
 - **Paso 3:** Automatización JUnit + JaCoCo ≥ 80 % (`hotfix`) — Asignado a **Pareja 1**.
