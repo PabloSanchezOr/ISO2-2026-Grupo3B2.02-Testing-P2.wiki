@@ -35,7 +35,7 @@ El build termina con «All coverage checks have been met»: el `pom.xml` exige e
 **Cómo están hechos.** Cada clase lee con `@CsvFileSource` el CSV de su apartado, copiado sin cambios de `docs/paso2` a `src/test/resources`. La comprobación es común a todas y está en [`ComprobarBeca`](https://github.com/PabloSanchezOr/ISO2-2026-Grupo3B2.02-Testing-P2/blob/hotfix/src/test/java/es/uclm/esi/iso2/becas/ComprobarBeca.java):
 
 - si el resultado esperado es una beca, compara el `TipoBeca` devuelto con `assertEquals`;
-- si es una excepción, crea el `Estudiante` dentro de `assertThrows` (la validación está en el constructor) y comprueba la clase exacta: `IllegalArgumentException` o `BecaAmbiguaException`.
+- si es una excepción, crea el `Estudiante` dentro de `assertThrows`, porque la validación está en el constructor, y comprueba que se lanza la del PDF: `IllegalArgumentException` o `BecaAmbiguaException`.
 
 Los casos de estudiante nulo (EU-24, CD-01 y MC-01) no están en los CSV. Cada uno es un `@Test` aparte que llama a `determinarBeca(null)` y espera `NullPointerException`.
 
@@ -117,7 +117,7 @@ No hemos encontrado más fallos: el resto de casos del PDF pasan con el código 
 ## Decisiones y suposiciones
 
 - **El resultado esperado sale del PDF, no del código.** Los CSV se usan tal cual los dejó el Equipo 3 en el commit `e8b1761`: no se ha reescrito ni cambiado ninguna fila. No ha hecho falta aclarar ningún caso con ellos.
-- **Las excepciones se comprueban por su clase exacta.** `BecaAmbiguaException` hereda de `IllegalStateException`, pero el test exige la primera.
+- **Las excepciones se comprueban por la clase que da el PDF.** `BecaAmbiguaException` hereda de `IllegalStateException`, y el test exige `BecaAmbiguaException`: no basta con una `IllegalStateException` cualquiera.
 - **`MainTest` no sale del PDF.** Comprueba que la consola escribe «Resultado: …» con el estudiante de ejemplo de `Main`, para que JaCoCo no marque la clase de consola en rojo.
 - **Configuración de Surefire.** Usa `usePhrasedTestCaseMethodName` para que el informe muestre el nombre de cada caso (`CB-001`, `EU-01`…) en lugar de `casoDelPdf(…)[n]`.
 - **Observación fuera del PDF.** El constructor sigue aceptando valores infinitos en la renta y en la distancia, que no tienen límite superior: por ejemplo, `distanciaKm = Double.POSITIVE_INFINITY`. El PDF no da un resultado esperado para ese dato, así que no lo hemos convertido en test. Lo dejamos anotado por si la Pareja 2 quiere tratarlo como el NaN.
