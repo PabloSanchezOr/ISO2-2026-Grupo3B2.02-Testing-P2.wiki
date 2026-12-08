@@ -15,4 +15,4 @@ Welcome to the ISO2-2026-Grupo3B2.02-Testing-P2 wiki!
 
 - **Paso 1:** Completado en la rama `develop` por **Pareja 2** (05/12/2026).
 - **Paso 2:** Completado por **Equipo 3** (Javier, Marcos e Inés): [PDF de casos de prueba](https://github.com/PabloSanchezOr/ISO2-2026-Grupo3B2.02-Testing-P2/blob/develop/docs/ISO2-2026-Grupo3B2.02-Testing-P2.pdf) y [tablas CSV](https://github.com/PabloSanchezOr/ISO2-2026-Grupo3B2.02-Testing-P2/tree/develop/docs/paso2).
-- **Paso 3:** Automatización JUnit + JaCoCo ≥ 80 % (`hotfix`) — Asignado a **Pareja 1**.
+- **Paso 3:** Completado por **Pareja 1** (Jorge y Carlos) en la rama [`hotfix`](https://github.com/PabloSanchezOr/ISO2-2026-Grupo3B2.02-Testing-P2/tree/hotfix) (08/12/2026): 490 tests JUnit en verde, con 97,9 % de instrucciones y 100 % de ramas en JaCoCo. Detalle en el **[Informe de pruebas](Informe-de-pruebas)**.
